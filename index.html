@@ -1,0 +1,135 @@
+
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Moso - Chè Dưỡng Nhan Tự Sôi</title>
+    <script>
+      // Prevent polyfills from throwing when trying to overwrite window.fetch
+      if (window.fetch) {
+        const originalFetch = window.fetch;
+        try {
+          Object.defineProperty(window, 'fetch', {
+            configurable: true,
+            enumerable: true,
+            get() { return originalFetch; },
+            set(value) {
+              console.warn('Ignored attempt to override window.fetch');
+            }
+          });
+        } catch (e) {
+          console.error('Failed to protect window.fetch', e);
+        }
+      }
+    </script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <script>
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            fontFamily: {
+              serif: ['"Cormorant Garamond"', 'serif'],
+              sans: ['"Montserrat"', 'sans-serif'],
+            },
+            colors: {
+              gold: {
+                50: '#fbf7eb',
+                100: '#f5ebd1',
+                200: '#edd8a3',
+                300: '#e4c070',
+                400: '#dba546',
+                500: '#d48a27', // Primary Gold
+                600: '#b86c1d',
+                700: '#944f19',
+                800: '#7a3f1a',
+                900: '#653319',
+              },
+              rose: {
+                50: '#fff1f2',
+                100: '#ffe4e6',
+                200: '#fecdd3',
+                300: '#fda4af',
+                400: '#fb7185',
+                500: '#f43f5e',
+                600: '#e11d48',
+                700: '#be123c',
+                800: '#9f1239',
+                900: '#881337',
+              },
+              luxury: {
+                cream: '#FAF7F2', // Background chủ đạo mới cho light mode
+                pearl: '#FFFFFF',
+                sand: '#E8E2D9',
+                charcoal: '#2C2926', // Text chính cho light mode
+              },
+              dark: {
+                950: '#0c0a09', 
+                900: '#1c1917',
+              }
+            },
+            animation: {
+              marquee: "marquee var(--duration) linear infinite",
+              "marquee-vertical": "marquee-vertical var(--duration) linear infinite",
+              "border-beam": "border-beam calc(var(--duration)*1s) infinite linear",
+            },
+            keyframes: {
+              marquee: {
+                from: { transform: "translateX(0)" },
+                to: { transform: "translateX(calc(-100% - var(--gap)))" },
+              },
+              "marquee-vertical": {
+                from: { transform: "translateY(0)" },
+                to: { transform: "translateY(calc(-100% - var(--gap)))" },
+              },
+              "border-beam": {
+                "100%": {
+                  "offset-distance": "100%",
+                },
+              },
+            },
+          }
+        }
+      }
+    </script>
+    <style>
+      @media (pointer: fine) {
+        body { cursor: none; }
+        a, button, input, select, textarea, .cursor-pointer { cursor: none; }
+      }
+
+      ::-webkit-scrollbar { width: 8px; }
+      ::-webkit-scrollbar-track { background: #FAF7F2; }
+      .dark ::-webkit-scrollbar-track { background: #1c1917; }
+      ::-webkit-scrollbar-thumb { background: #dba546; border-radius: 4px; }
+      
+      .glass-panel {
+        background: rgba(255, 255, 255, 0.7);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border: 1px solid rgba(212, 138, 39, 0.1);
+      }
+      .dark .glass-panel {
+        background: rgba(28, 25, 23, 0.6);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+      }
+      
+      .text-gradient-gold {
+        background: linear-gradient(to right, #dba546, #d48a27, #dba546);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-size: 200% auto;
+        animation: shine 5s linear infinite;
+      }
+      @keyframes shine { to { background-position: 200% center; } }
+    </style>
+</head>
+  <body class="bg-luxury-cream dark:bg-dark-950 text-luxury-charcoal dark:text-stone-200 antialiased font-sans selection:bg-gold-500/30">
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+  </body>
+</html>
